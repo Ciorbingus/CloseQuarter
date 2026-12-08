@@ -9,8 +9,12 @@ public class AppDbContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        string connString = "Host=localhost;Database=closequarter_db;Username=cq_admin;Password=cq1234";
-        optionsBuilder.UseNpgsql(connString);
+        if (!optionsBuilder.IsConfigured)
+        {
+            string? envConn = Environment.GetEnvironmentVariable("ConnectionStrings__DefaultConnection");
+            string connString = envConn ?? "Host=localhost;Database=closequarter_db;Username=cq_admin;Password=cq1234";
+            optionsBuilder.UseNpgsql(connString);
+        }
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

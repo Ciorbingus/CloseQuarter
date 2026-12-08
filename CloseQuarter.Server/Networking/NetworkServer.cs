@@ -1,278 +1,263 @@
 using System.Net;
 using System.Net.Sockets;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 
 using CloseQuarter.Server.Data;
 using CloseQuarter.Server.Rooms;
-using CloseQuarter.Server.Services;
 using CloseQuarter.Shared.DTOs;
+using CloseQuarter.Server.Services;
 
 namespace CloseQuarter.Server.Networking;
 
 public class NetworkServer
 {
-    private readonly TcpListener _listener;
+    private readonly TcpListener _tcpListener;
     private readonly RoomManager _roomManager = new();
+    private readonly UdpRelayServer _udpRelayServer;
     private bool _isRunning = false;
 
-    public NetworkServer(int port = 5000)
+    public NetworkServer(int tcpPort = 5000, int udpPort = 5001)
     {
-        _listener = new TcpListener(IPAddress.Any, port);
+        _tcpListener = new TcpListener(IPAddress.Any, tcpPort);
+        _udpRelayServer = new UdpRelayServer(udpPort);
     }
 
     public void Start()
     {
-        _listener.Start();
         _isRunning = true;
-        Console.WriteLine($"[Server] Listening on port 5000...");
+        _tcpListener.Start();
+        _udpRelayServer.Start();
+        Console.WriteLine("[Server] TCP and UDP listeners started.");
+        Task.Run(AcceptClientsAsync);
+    }
 
+    private async Task AcceptClientsAsync()
+    {
         while (_isRunning)
-        {
-            var clientSocket = _listener.AcceptTcpClient();
-            Task.Run(() => HandleClientAsync(clientSocket));
-        }
-    }
-
-    private async Task HandleClientAsync(TcpClient socket)
-    {
-        string? authenticatedUsername = null;
-        using var stream = socket.GetStream();
-        var lengthBuffer = new byte[4];
-
-        try
-        {
-            while (socket.Connected)
-            {
-                int totalLengthRead = 0;
-                while (totalLengthRead < 4)
-                {
-                    int read = await stream.ReadAsync(lengthBuffer, totalLengthRead, 4 - totalLengthRead);
-                    if (read == 0) return;
-                    totalLengthRead += read;
-                }
-
-                int packetLength = BitConverter.ToInt32(lengthBuffer, 0);
-                byte[] packetBuffer = new byte[packetLength];
-                int totalPacketRead = 0;
-
-                while (totalPacketRead < packetLength)
-                {
-                    int read = await stream.ReadAsync(packetBuffer, totalPacketRead, packetLength - totalPacketRead);
-                    if (read == 0) return;
-                    totalPacketRead += read;
-                }
-
-                string rawJson = Encoding.UTF8.GetString(packetBuffer);
-                var packet = JsonSerializer.Deserialize<NetworkPacket>(rawJson);
-
-                if (packet != null)
-                {
-                    await ProcessPacketAsync(packet, socket, stream, (user) => authenticatedUsername = user);
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"[Server] Client error: {ex.Message}");
-        }
-        finally
-        {
-            if (!string.IsNullOrEmpty(authenticatedUsername))
-            {
-                _roomManager.LeaveAllRooms(authenticatedUsername);
-            }
-            socket.Close();
-            Console.WriteLine("[Server] Client session closed.");
-        }
-    }
-
-    private async Task ProcessPacketAsync(NetworkPacket packet, TcpClient socket, NetworkStream stream, Action<string> onAuthSuccess)
-    {
-        using var db = new AppDbContext();
-        var authService = new AuthService(db);
-
-        switch (packet.Type)
-        {
-            case PacketType.LoginRequest:
-                {
-                    var req = JsonSerializer.Deserialize<LoginRequestDTO>(packet.PayloadJson);
-                    if (req != null)
-                    {
-                        var res = await authService.LoginOrRegisterAsync(req);
-                        if (res.Success) onAuthSuccess(res.Username);
-                        await SendPacketAsync(stream, PacketType.AuthResponse, res);
-                    }
-                    break;
-                }
-
-            case PacketType.TokenLoginRequest:
-                {
-                    var req = JsonSerializer.Deserialize<TokenLoginRequestDTO>(packet.PayloadJson);
-                    if (req != null)
-                    {
-                        var res = await authService.LoginWithTokenAsync(req);
-                        if (res.Success) onAuthSuccess(res.Username);
-                        await SendPacketAsync(stream, PacketType.AuthResponse, res);
-                    }
-                    break;
-                }
-
-            case PacketType.CreateRoomRequest:
-                {
-                    var req = JsonSerializer.Deserialize<CreateRoomRequestDTO>(packet.PayloadJson);
-                    string username = ExtractUsernameFromPayload(packet.PayloadJson);
-                    if (req != null)
-                    {
-                        var room = _roomManager.CreatePrivateRoom(username, socket);
-                        BroadcastRoomState(room);
-                    }
-                    break;
-                }
-
-            case PacketType.JoinRoomRequest:
-                {
-                    var req = JsonSerializer.Deserialize<JoinRoomRequestDTO>(packet.PayloadJson);
-                    string username = ExtractUsernameFromPayload(packet.PayloadJson);
-                    if (req != null)
-                    {
-                        var room = _roomManager.JoinRoomByCode(req.RoomCode, username, socket);
-                        if (room != null) BroadcastRoomState(room);
-                        else await SendErrorAsync(stream, "Room is full or doesn't exist!");
-                    }
-                    break;
-                }
-
-            case PacketType.MatchmakeRequest:
-                {
-                    string username = ExtractUsernameFromPayload(packet.PayloadJson);
-                    var room = _roomManager.MatchmakeOrJoin(username, socket);
-                    BroadcastRoomState(room);
-                    break;
-                }
-
-            case PacketType.SelectCharacterRequest:
-                {
-                    var req = JsonSerializer.Deserialize<SelectCharacterRequestDTO>(packet.PayloadJson);
-                    string username = ExtractUsernameFromPayload(packet.PayloadJson);
-                    string roomCode = ExtractRoomCodeFromPayload(packet.PayloadJson);
-
-                    var room = _roomManager.GetRoomByCode(roomCode);
-                    if (room != null && req != null)
-                    {
-                        room.SetCharacter(username, req.CharacterId);
-                        BroadcastRoomState(room);
-                    }
-                    break;
-                }
-
-            case PacketType.SetReadyRequest:
-                {
-                    var req = JsonSerializer.Deserialize<SetReadyRequestDTO>(packet.PayloadJson);
-                    string username = ExtractUsernameFromPayload(packet.PayloadJson);
-                    string roomCode = ExtractRoomCodeFromPayload(packet.PayloadJson);
-
-                    var room = _roomManager.GetRoomByCode(roomCode);
-                    if (room != null && req != null)
-                    {
-                        room.SetReady(username, req.IsReady);
-
-                        if (room.AreBothPlayersReady())
-                        {
-                            room.IsInMatch = true;
-                        }
-
-                        BroadcastRoomState(room);
-                    }
-                    break;
-                }
-        }
-    }
-
-    private void BroadcastRoomState(Room room)
-    {
-        var dto = room.ToDTO();
-        var packet = new NetworkPacket
-        {
-            Type = PacketType.RoomStateUpdate,
-            PayloadJson = JsonSerializer.Serialize(dto)
-        };
-
-        byte[] body = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(packet));
-        byte[] lengthPrefix = BitConverter.GetBytes(body.Length);
-
-        byte[] data = new byte[4 + body.Length];
-        Buffer.BlockCopy(lengthPrefix, 0, data, 0, 4);
-        Buffer.BlockCopy(body, 0, data, 4, body.Length);
-
-        SendToPlayerSocket(room.Player1?.ClientSocket, data);
-        SendToPlayerSocket(room.Player2?.ClientSocket, data);
-    }
-
-    private void SendToPlayerSocket(TcpClient? socket, byte[] data)
-    {
-        if (socket != null && socket.Connected)
         {
             try
             {
-                socket.GetStream().Write(data, 0, data.Length);
+                var clientSocket = await _tcpListener.AcceptTcpClientAsync();
+                _ = Task.Run(() => HandleClientAsync(clientSocket));
             }
-            catch { }
+            catch (Exception ex)
+            {
+                if (!_isRunning) break;
+                Console.WriteLine($"[Server] Error accepting client: {ex.Message}");
+            }
         }
     }
 
-    private async Task SendPacketAsync<T>(NetworkStream stream, PacketType type, T payload)
+    private async Task HandleClientAsync(TcpClient client)
     {
-        var packet = new NetworkPacket
+        var stream = client.GetStream();
+        byte[] lengthBuffer = new byte[4];
+        string? loggedUsername = null;
+
+        while (_isRunning && client.Connected)
         {
-            Type = type,
-            PayloadJson = JsonSerializer.Serialize(payload)
-        };
+            try
+            {
+                int read = await stream.ReadAsync(lengthBuffer, 0, 4);
+                if (read < 4) break;
 
-        byte[] body = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(packet));
-        byte[] lengthPrefix = BitConverter.GetBytes(body.Length);
+                int packetLength = BitConverter.ToInt32(lengthBuffer, 0);
+                byte[] packetData = new byte[packetLength];
 
-        byte[] data = new byte[4 + body.Length];
-        Buffer.BlockCopy(lengthPrefix, 0, data, 0, 4);
-        Buffer.BlockCopy(body, 0, data, 4, body.Length);
+                int totalBytesRead = 0;
+                while (totalBytesRead < packetLength)
+                {
+                    int chunk = await stream.ReadAsync(packetData, totalBytesRead, packetLength - totalBytesRead);
+                    if (chunk == 0) break;
+                    totalBytesRead += chunk;
+                }
 
-        await stream.WriteAsync(data, 0, data.Length);
+                byte packetType = packetData[0];
+                string jsonPayload = Encoding.UTF8.GetString(packetData, 1, packetLength - 1);
+
+                loggedUsername = await ProcessPacketAsync(client, (PacketType)packetType, jsonPayload, loggedUsername);
+            }
+            catch
+            {
+                break;
+            }
+        }
+
+        if (!string.IsNullOrEmpty(loggedUsername))
+        {
+            var leftRoom = _roomManager.RemovePlayerFromAll(loggedUsername);
+            if (leftRoom != null)
+            {
+                await BroadcastRoomStateAsync(leftRoom);
+            }
+        }
+
+        client.Close();
     }
 
-    private async Task SendErrorAsync(NetworkStream stream, string message)
+    private async Task<string?> ProcessPacketAsync(TcpClient client, PacketType type, string json, string? currentUsername)
+{
+    using var db = new AppDbContext();
+    var authService = new AuthService(db);
+
+    switch (type)
     {
-        await SendPacketAsync(stream, PacketType.ErrorMessage, message);
+        case PacketType.LoginRequest:
+        case PacketType.RegisterRequest:
+            var loginDto = JsonSerializer.Deserialize<LoginRequestDTO>(json);
+            if (loginDto != null)
+            {
+                var authResponse = await authService.LoginOrRegisterAsync(loginDto);
+                await SendPacketAsync(client, PacketType.LoginResponse, authResponse);
+
+                if (authResponse.Success)
+                {
+                    return authResponse.Username;
+                }
+            }
+            return currentUsername;
+
+        case PacketType.TokenLoginRequest:
+            var tokenDto = JsonSerializer.Deserialize<TokenLoginRequestDTO>(json);
+            if (tokenDto != null)
+            {
+                var authResponse = await authService.LoginWithTokenAsync(tokenDto);
+                await SendPacketAsync(client, PacketType.LoginResponse, authResponse);
+
+                if (authResponse.Success)
+                {
+                    return authResponse.Username;
+                }
+            }
+            return currentUsername;
+
+        case PacketType.MatchmakeRequest:
+            var matchDto = JsonSerializer.Deserialize<MatchmakeRequestDTO>(json);
+            string mmUser = matchDto?.Username ?? currentUsername ?? "Player";
+            var mmRoom = _roomManager.FindMatchmakingRoom(mmUser, client);
+            if (mmRoom != null)
+            {
+                await BroadcastRoomStateAsync(mmRoom);
+            }
+            break;
+
+        case PacketType.CreateRoomRequest:
+            var createDto = JsonSerializer.Deserialize<CreateRoomRequestDTO>(json);
+            if (createDto != null)
+            {
+                string uName = string.IsNullOrEmpty(createDto.Username) ? (currentUsername ?? "Player1") : createDto.Username;
+                var room = _roomManager.CreateRoom(createDto.Type, uName, client);
+                await BroadcastRoomStateAsync(room);
+            }
+            break;
+
+        case PacketType.JoinRoomRequest:
+            var joinDto = JsonSerializer.Deserialize<JoinRoomRequestDTO>(json);
+            if (joinDto != null)
+            {
+                string uName = string.IsNullOrEmpty(joinDto.Username) ? (currentUsername ?? "Player2") : joinDto.Username;
+                var room = _roomManager.JoinRoom(joinDto.RoomCode, uName, client);
+                if (room != null)
+                {
+                    await BroadcastRoomStateAsync(room);
+                }
+                else
+                {
+                    await SendPacketAsync(client, PacketType.ErrorMessage, "The room is full or does not exist.");
+                }
+            }
+            break;
+
+        case PacketType.SelectCharacterRequest:
+            var selectDto = JsonSerializer.Deserialize<SelectCharacterRequestDTO>(json);
+            if (selectDto != null)
+            {
+                var room = _roomManager.HandleSelectCharacter(selectDto);
+                if (room != null)
+                {
+                    await BroadcastRoomStateAsync(room);
+                }
+            }
+            break;
+
+        case PacketType.SetReadyRequest:
+            var readyDto = JsonSerializer.Deserialize<SetReadyRequestDTO>(json);
+            if (readyDto != null)
+            {
+                var room = _roomManager.HandleSetReady(readyDto);
+                if (room != null)
+                {
+                    await BroadcastRoomStateAsync(room);
+                }
+            }
+            break;
     }
 
-    private string ExtractUsernameFromPayload(string json)
+    return currentUsername;
+}
+
+    private async Task SendPacketAsync<T>(TcpClient client, PacketType type, T payload)
     {
+        if (!client.Connected) return;
+
         try
         {
-            using var doc = JsonDocument.Parse(json);
-            if (doc.RootElement.TryGetProperty("Username", out var prop) ||
-                doc.RootElement.TryGetProperty("username", out prop))
+            byte[] body = JsonSerializer.SerializeToUtf8Bytes(payload);
+            byte[] packet = new byte[1 + body.Length];
+            packet[0] = (byte)type;
+            Array.Copy(body, 0, packet, 1, body.Length);
+
+            byte[] length = BitConverter.GetBytes(packet.Length);
+
+            var stream = client.GetStream();
+            await stream.WriteAsync(length, 0, 4);
+            await stream.WriteAsync(packet, 0, packet.Length);
+        }
+        catch { }
+    }
+
+    private async Task BroadcastRoomStateAsync(Room room)
+    {
+        var dto = room.ToDTO();
+        byte[] payload = JsonSerializer.SerializeToUtf8Bytes(dto);
+
+        byte[] packet = new byte[1 + payload.Length];
+        packet[0] = (byte)PacketType.RoomStateResponse;
+        Array.Copy(payload, 0, packet, 1, payload.Length);
+
+        byte[] lengthPrefix = BitConverter.GetBytes(packet.Length);
+
+        async Task SendTo(TcpClient? sock)
+        {
+            if (sock != null && sock.Connected)
             {
-                return prop.GetString() ?? "";
+                try
+                {
+                    var stream = sock.GetStream();
+                    await stream.WriteAsync(lengthPrefix, 0, 4);
+                    await stream.WriteAsync(packet, 0, packet.Length);
+                }
+                catch { }
             }
+        }
+
+        await SendTo(room.Player1?.ClientSocket);
+        await SendTo(room.Player2?.ClientSocket);
+    }
+
+    public void Stop()
+    {
+        _isRunning = false;
+        try
+        {
+            _tcpListener.Stop();
         }
         catch { }
 
-        return "";
+        _udpRelayServer.Stop();
+        Console.WriteLine("[Server] Stopped TCP & UDP services.");
     }
 
-    private string ExtractRoomCodeFromPayload(string json)
-    {
-        try
-        {
-            using var doc = JsonDocument.Parse(json);
-            if (doc.RootElement.TryGetProperty("RoomCode", out var prop) ||
-                doc.RootElement.TryGetProperty("roomCode", out prop))
-            {
-                return prop.GetString() ?? "";
-            }
-        }
-        catch { }
-
-        return "";
-    }
 }

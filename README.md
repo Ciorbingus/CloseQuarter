@@ -18,7 +18,7 @@ A low-latency, real-time 3D online multiplayer fighting game built from scratch 
 
 ## Tech Stack
 
-- **Language**: C# (.NET 8+)
+- **Language**: C# (.NET 10)
 - **Graphics Framework**: Silk.NET (OpenGL), ImGui.NET
 - **Networking**: Custom TCP Gateway & UDP Binary Relay Protocol
 - **Database & Auth**: PostgreSQL, Entity Framework Core, BCrypt.Net
@@ -51,7 +51,7 @@ A low-latency, real-time 3D online multiplayer fighting game built from scratch 
 
 ### Prerequisites
 
-- [.NET 8.0 SDK](https://dotnet.microsoft.com/download)
+- [.NET 10.0 SDK](https://dotnet.microsoft.com/download)
 - PostgreSQL database instance running locally or remotely
 
 ### Installation & Run

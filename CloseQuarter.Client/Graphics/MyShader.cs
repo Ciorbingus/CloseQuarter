@@ -76,6 +76,51 @@ public class MyShader : IDisposable
         }
     }
 
+    public void SetUniform(string name, Vector3 vector)
+    {
+        int location = _gl.GetUniformLocation(Handle, name);
+        if (location != -1)
+        {
+            _gl.Uniform3(location, vector.X, vector.Y, vector.Z);
+        }
+    }
+
+    public void SetUniform(string name, Vector4 vector)
+    {
+        int location = _gl.GetUniformLocation(Handle, name);
+        if (location != -1)
+        {
+            _gl.Uniform4(location, vector.X, vector.Y, vector.Z, vector.W);
+        }
+    }
+
+    public void SetUniform(string name, float value)
+    {
+        int location = _gl.GetUniformLocation(Handle, name);
+        if (location != -1)
+        {
+            _gl.Uniform1(location, value);
+        }
+    }
+
+    public void SetUniform(string name, int value)
+    {
+        int location = _gl.GetUniformLocation(Handle, name);
+        if (location != -1)
+        {
+            _gl.Uniform1(location, value);
+        }
+    }
+
+    public void SetUniform(string name, bool value)
+    {
+        int location = _gl.GetUniformLocation(Handle, name);
+        if (location != -1)
+        {
+            _gl.Uniform1(location, value ? 1 : 0);
+        }
+    }
+
     public void Dispose()
     {
         _gl.DeleteProgram(Handle);

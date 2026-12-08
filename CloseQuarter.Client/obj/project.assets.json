@@ -79,6 +79,28 @@
           "buildTransitive/net8.0/_._": {}
         }
       },
+      "NLayer/3.0.1": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/NLayer.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/NLayer.dll": {}
+        }
+      },
+      "SharpGLTF.Core/1.0.7": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/SharpGLTF.Core.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/SharpGLTF.Core.dll": {
+            "related": ".xml"
+          }
+        }
+      },
       "Silk.NET.Core/2.23.0": {
         "type": "package",
         "dependencies": {
@@ -276,13 +298,13 @@
           }
         }
       },
-      "StbImageSharp/2.30.15": {
+      "StbImageSharp/2.30.16": {
         "type": "package",
         "compile": {
-          "lib/netstandard2.0/StbImageSharp.dll": {}
+          "lib/net8.0/StbImageSharp.dll": {}
         },
         "runtime": {
-          "lib/netstandard2.0/StbImageSharp.dll": {}
+          "lib/net8.0/StbImageSharp.dll": {}
         }
       },
       "Ultz.Native.GLFW/3.4.0": {
@@ -430,6 +452,45 @@
         "microsoft.extensions.dependencymodel.9.0.9.nupkg.sha512",
         "microsoft.extensions.dependencymodel.nuspec",
         "useSharedDesignerContext.txt"
+      ]
+    },
+    "NLayer/3.0.1": {
+      "sha512": "wmio64yT/zvjGlVaU6uWpjUaj3CkwfPcs2BngElCAc0LA/ORVaPOzqaaq4BGS6gqIp8fa3eZecnWLHUqnR436w==",
+      "type": "package",
+      "path": "nlayer/3.0.1",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "_manifest/spdx_2.2/manifest.spdx.json",
+        "_manifest/spdx_2.2/manifest.spdx.json.sha256",
+        "lib/net8.0/NLayer.dll",
+        "lib/netstandard2.0/NLayer.dll",
+        "naudio-icon.png",
+        "nlayer.3.0.1.nupkg.sha512",
+        "nlayer.nuspec"
+      ]
+    },
+    "SharpGLTF.Core/1.0.7": {
+      "sha512": "dZHCUl2jH1ViiLbAwyYbVfZnFqsF1e/9OhZAfLBoggOpqnsbgKQghldK3LnobmtNRp6GNZMyaNkPceqERkqmsQ==",
+      "type": "package",
+      "path": "sharpgltf.core/1.0.7",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "glTF2Sharp.png",
+        "lib/net10.0/SharpGLTF.Core.dll",
+        "lib/net10.0/SharpGLTF.Core.xml",
+        "lib/net6.0/SharpGLTF.Core.dll",
+        "lib/net6.0/SharpGLTF.Core.xml",
+        "lib/net8.0/SharpGLTF.Core.dll",
+        "lib/net8.0/SharpGLTF.Core.xml",
+        "lib/netstandard2.0/SharpGLTF.Core.dll",
+        "lib/netstandard2.0/SharpGLTF.Core.xml",
+        "lib/netstandard2.1/SharpGLTF.Core.dll",
+        "lib/netstandard2.1/SharpGLTF.Core.xml",
+        "sharpgltf.core.1.0.7.nupkg.sha512",
+        "sharpgltf.core.nuspec"
       ]
     },
     "Silk.NET.Core/2.23.0": {
@@ -691,16 +752,17 @@
         "silkdotnet_v3.png"
       ]
     },
-    "StbImageSharp/2.30.15": {
-      "sha512": "7QqbupVhz2kcFUPTgMw4iHR9rYDHGundzzee19Mwmd1typ2Lnv8EVJcLJxlkeBM2+4ex0NwsMtdbGSJctp1XCQ==",
+    "StbImageSharp/2.30.16": {
+      "sha512": "qg1i+NHihXVKLKYacGKrauhSQIGL31eBWcTC4Vc7jnGmBFj87LkRuCdXB5aDZisWMRnB6x2mcfwYXQxMWEG/lw==",
       "type": "package",
-      "path": "stbimagesharp/2.30.15",
+      "path": "stbimagesharp/2.30.16",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "lib/net471/StbImageSharp.dll",
+        "lib/net8.0/StbImageSharp.dll",
         "lib/netstandard2.0/StbImageSharp.dll",
-        "stbimagesharp.2.30.15.nupkg.sha512",
+        "stbimagesharp.2.30.16.nupkg.sha512",
         "stbimagesharp.nuspec"
       ]
     },
@@ -739,12 +801,14 @@
       "CloseQuarter.Shared >= 1.0.0",
       "ImGui.NET >= 1.91.6.1",
       "LiteNetLib >= 2.1.4",
+      "NLayer >= 3.0.1",
+      "SharpGLTF.Core >= 1.0.7",
       "Silk.NET.Input >= 2.23.0",
       "Silk.NET.OpenAL >= 2.23.0",
       "Silk.NET.OpenGL >= 2.23.0",
       "Silk.NET.OpenGL.Extensions.ImGui >= 2.23.0",
       "Silk.NET.Windowing >= 2.23.0",
-      "StbImageSharp >= 2.30.15"
+      "StbImageSharp >= 2.30.16"
     ]
   },
   "packageFolders": {
@@ -802,6 +866,14 @@
             "target": "Package",
             "version": "[2.1.4, )"
           },
+          "NLayer": {
+            "target": "Package",
+            "version": "[3.0.1, )"
+          },
+          "SharpGLTF.Core": {
+            "target": "Package",
+            "version": "[1.0.7, )"
+          },
           "Silk.NET.Input": {
             "target": "Package",
             "version": "[2.23.0, )"
@@ -824,7 +896,7 @@
           },
           "StbImageSharp": {
             "target": "Package",
-            "version": "[2.30.15, )"
+            "version": "[2.30.16, )"
           }
         },
         "imports": [

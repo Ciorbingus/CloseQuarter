@@ -52,7 +52,7 @@ public class Player : IDisposable
     public const float NormalHeight = 1.8f;
     public const float CrouchHeight = 1.0f;
 
-    public float Radius { get; set; } = 0.3f;
+    public float Radius { get; set; } = 0.7f;
     public float Height { get; set; } = NormalHeight;
 
     public Vector3 Position { get; set; } = Vector3.Zero;
@@ -280,7 +280,7 @@ public class Player : IDisposable
 
             pitchInDegrees = Math.Clamp(pitchInDegrees, -45.0f, 45.0f);
 
-            FighterModel.Head.Rotation = new Vector3(-pitchInDegrees, FighterModel.Head.Rotation.Y, FighterModel.Head.Rotation.Z);
+            FighterModel.SetHeadLookPitch(-pitchInDegrees);
         }
     }
 
@@ -709,4 +709,10 @@ public class Player : IDisposable
     {
         FighterModel.Dispose();
     }
+
+
+
+
+
+
 }

@@ -19,9 +19,11 @@ public class AuthService
     public async Task<AuthResponseDTO> LoginOrRegisterAsync(LoginRequestDTO request)
     {
         var user = await _db.Users.FirstOrDefaultAsync(u => u.Username == request.Username);
+        bool isNewUser = false;
 
         if (user == null)
         {
+            isNewUser = true;
             user = new UserEntity
             {
                 Username = request.Username,
@@ -33,7 +35,11 @@ public class AuthService
         {
             if (!BCrypt.Net.BCrypt.Verify(request.Password, user.PasswordHash))
             {
-                return new AuthResponseDTO { Success = false, Message = "Invalid Password!" };
+                return new AuthResponseDTO 
+                { 
+                    Success = false, 
+                    Message = "Invalid Password!" 
+                };
             }
         }
 
@@ -50,7 +56,7 @@ public class AuthService
         return new AuthResponseDTO
         {
             Success = true,
-            Message = "Failed Authentification!",
+            Message = isNewUser ? "Account created and logged in!" : "Authentication successful!",
             Username = user.Username,
             SessionToken = token
         };
@@ -64,7 +70,11 @@ public class AuthService
 
         if (user == null)
         {
-            return new AuthResponseDTO { Success = false, Message = "Invalid or expired token!" };
+            return new AuthResponseDTO 
+            { 
+                Success = false, 
+                Message = "Invalid or expired token!" 
+            };
         }
 
         return new AuthResponseDTO

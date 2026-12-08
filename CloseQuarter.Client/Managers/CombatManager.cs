@@ -35,15 +35,34 @@ public class CombatManager
 
     private readonly string _soundEffectPath = "CloseQuarter.Client/Audio/boom.wav";
 
-
     public bool IsMatchTransitionReady { get; private set; } = false;
 
+    public void ApplyNetworkSnapshot(
+        MatchState state,
+        float countdownTimer,
+        float matchTimer,
+        int currentRound,
+        int p1RoundsWon,
+        int p2RoundsWon,
+        float p1Health,
+        float p2Health)
+    {
+        CurrentState = state;
+        CountdownTimer = countdownTimer;
+        MatchTimer = matchTimer;
+        CurrentRound = currentRound;
+        P1RoundsWon = p1RoundsWon;
+        P2RoundsWon = p2RoundsWon;
+        P1Health = p1Health;
+        P2Health = p2Health;
+    }
 
     public void ResetFullMatch()
     {
         P1RoundsWon = 0;
         P2RoundsWon = 0;
         CurrentRound = 1;
+        IsMatchTransitionReady = false;
         ResetRound();
     }
 
@@ -152,7 +171,7 @@ public class CombatManager
     {
         if (p1 == null || p2 == null) return;
 
-        if (CurrentState == MatchState.Starting || CurrentState == MatchState.RoundOver)
+        if (CurrentState is MatchState.Starting or MatchState.RoundOver or MatchState.P1Wins or MatchState.P2Wins)
         {
             UpdatePlayerPhysicsAndAnimations(p1, fixedDeltaTime);
             UpdatePlayerPhysicsAndAnimations(p2, fixedDeltaTime);
@@ -214,7 +233,4 @@ public class CombatManager
             }
         }
     }
-
-
-
 }

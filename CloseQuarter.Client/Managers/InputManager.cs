@@ -9,18 +9,18 @@ namespace CloseQuarter.Client.Managers;
 [Flags]
 public enum InputFlags : ushort
 {
-    None        = 0,
-    Forward     = 1 << 0,
-    Backward    = 1 << 1,
-    Up          = 1 << 2,
-    Down        = 1 << 3,
-    Punch       = 1 << 4, 
-    RightPunch  = 1 << 5,
+    None = 0,
+    Forward = 1 << 0,
+    Backward = 1 << 1,
+    Up = 1 << 2,
+    Down = 1 << 3,
+    Punch = 1 << 4,
+    RightPunch = 1 << 5,
 
     DownForward = Down | Forward,
-    DownBack    = Down | Backward,
-    UpForward   = Up | Forward,
-    UpBack      = Up | Backward
+    DownBack = Down | Backward,
+    UpForward = Up | Forward,
+    UpBack = Up | Backward
 }
 
 public struct FrameInput
@@ -92,9 +92,9 @@ public class InputHistory
 
 public class InputManager
 {
-    private const float HoldThreshold = 0.15f;       
-    private const float DoubleTapThreshold = 0.25f;  
-    private const float DashCooldown = 0.35f;       
+    private const float HoldThreshold = 0.15f;
+    private const float DoubleTapThreshold = 0.25f;
+    private const float DashCooldown = 0.35f;
 
     private float _crouchPressTime = 0f;
     private bool _isDownKeyPressed = false;
@@ -160,8 +160,8 @@ public class InputManager
 
         bool isForwardDown = _keyboard != null && _keyboard.IsKeyPressed(player.ForwardKey);
         bool isBackwardDown = _keyboard != null && _keyboard.IsKeyPressed(player.BackwardKey);
-        bool isUpDown = _keyboard != null && _keyboard.IsKeyPressed(player.LeftKey); 
-        bool isDownDown = _keyboard != null && _keyboard.IsKeyPressed(player.RightKey); 
+        bool isUpDown = _keyboard != null && _keyboard.IsKeyPressed(player.LeftKey);
+        bool isDownDown = _keyboard != null && _keyboard.IsKeyPressed(player.RightKey);
 
         bool punchTriggered = isPunchDown && !_wasPunchPressedLastFrame;
         bool rightPunchTriggered = isRightPunchDown && !_wasRightPunchPressedLastFrame;
@@ -171,10 +171,10 @@ public class InputManager
         bool upTriggered = isUpDown && !_wasUpPressedLastFrame;
         bool downTriggered = isDownDown && !_wasDownPressedLastFrame;
 
-        if (_wasForwardPressedLastFrame && !isForwardDown)   _lastForwardReleaseTime = currentTime;
+        if (_wasForwardPressedLastFrame && !isForwardDown) _lastForwardReleaseTime = currentTime;
         if (_wasBackwardPressedLastFrame && !isBackwardDown) _lastBackwardReleaseTime = currentTime;
-        if (_wasUpPressedLastFrame && !isUpDown)             _lastUpReleaseTime = currentTime;
-        if (_wasDownPressedLastFrame && !isDownDown)         _lastDownReleaseTime = currentTime;
+        if (_wasUpPressedLastFrame && !isUpDown) _lastUpReleaseTime = currentTime;
+        if (_wasDownPressedLastFrame && !isDownDown) _lastDownReleaseTime = currentTime;
 
         _wasPunchPressedLastFrame = isPunchDown;
         _wasRightPunchPressedLastFrame = isRightPunchDown;
@@ -314,12 +314,12 @@ public class InputManager
 
         InputFlags flags = InputFlags.None;
 
-        if (_keyboard.IsKeyPressed(player.ForwardKey))  flags |= InputFlags.Forward;
+        if (_keyboard.IsKeyPressed(player.ForwardKey)) flags |= InputFlags.Forward;
         if (_keyboard.IsKeyPressed(player.BackwardKey)) flags |= InputFlags.Backward;
-        if (_keyboard.IsKeyPressed(player.LeftKey))     flags |= InputFlags.Up;
-        if (_keyboard.IsKeyPressed(player.RightKey))    flags |= InputFlags.Down;
+        if (_keyboard.IsKeyPressed(player.LeftKey)) flags |= InputFlags.Up;
+        if (_keyboard.IsKeyPressed(player.RightKey)) flags |= InputFlags.Down;
 
-        if (punchTriggered)      flags |= InputFlags.Punch;
+        if (punchTriggered) flags |= InputFlags.Punch;
         if (rightPunchTriggered) flags |= InputFlags.RightPunch;
 
         return flags;
@@ -388,5 +388,159 @@ public class InputManager
         if (flags.HasFlag(InputFlags.Backward)) return "Back (4)";
 
         return "Neutral (5)";
+    }
+
+
+
+    public void ProcessNetworkInput(Player player, InputFlags flags, Vector3 cameraPosition, float currentTime)
+    {
+        bool isPunchDown = (flags & InputFlags.Punch) != 0;
+        bool isRightPunchDown = (flags & InputFlags.RightPunch) != 0;
+        bool isForwardDown = (flags & InputFlags.Forward) != 0;
+        bool isBackwardDown = (flags & InputFlags.Backward) != 0;
+        bool isUpDown = (flags & InputFlags.Up) != 0;
+        bool isDownDown = (flags & InputFlags.Down) != 0;
+
+        bool punchTriggered = isPunchDown && !_wasPunchPressedLastFrame;
+        bool rightPunchTriggered = isRightPunchDown && !_wasRightPunchPressedLastFrame;
+        bool forwardTriggered = isForwardDown && !_wasForwardPressedLastFrame;
+        bool backwardTriggered = isBackwardDown && !_wasBackwardPressedLastFrame;
+        bool upTriggered = isUpDown && !_wasUpPressedLastFrame;
+        bool downTriggered = isDownDown && !_wasDownPressedLastFrame;
+
+        if (_wasForwardPressedLastFrame && !isForwardDown) _lastForwardReleaseTime = currentTime;
+        if (_wasBackwardPressedLastFrame && !isBackwardDown) _lastBackwardReleaseTime = currentTime;
+        if (_wasUpPressedLastFrame && !isUpDown) _lastUpReleaseTime = currentTime;
+        if (_wasDownPressedLastFrame && !isDownDown) _lastDownReleaseTime = currentTime;
+
+        _wasPunchPressedLastFrame = isPunchDown;
+        _wasRightPunchPressedLastFrame = isRightPunchDown;
+        _wasForwardPressedLastFrame = isForwardDown;
+        _wasBackwardPressedLastFrame = isBackwardDown;
+        _wasUpPressedLastFrame = isUpDown;
+        _wasDownPressedLastFrame = isDownDown;
+
+        History.AddFrame(flags, currentTime);
+
+        if (player.IsDowned)
+        {
+            if ((flags & InputFlags.Up) != 0)
+            {
+                player.TriggerGettingUp();
+            }
+            return;
+        }
+
+        if (punchTriggered || rightPunchTriggered)
+        {
+            if (player.Moveset.ProcessAttackInput(player, History, punchTriggered, rightPunchTriggered, currentTime))
+            {
+                return;
+            }
+        }
+
+        if (player.IsAttacking || player.CurrentState == PlayerState.GettingUp)
+        {
+            return;
+        }
+
+        bool canDash = (currentTime - _lastDashTime) >= DashCooldown;
+
+        if (canDash)
+        {
+            if (forwardTriggered && (currentTime - _lastForwardReleaseTime <= DoubleTapThreshold))
+            {
+                player.FrontDash(cameraPosition);
+                _lastDashTime = currentTime;
+                return;
+            }
+            else if (backwardTriggered && (currentTime - _lastBackwardReleaseTime <= DoubleTapThreshold))
+            {
+                player.BackDash(cameraPosition);
+                _lastDashTime = currentTime;
+                return;
+            }
+            else if (upTriggered && (currentTime - _lastUpReleaseTime <= DoubleTapThreshold))
+            {
+                player.SideDashRight(cameraPosition);
+                _lastDashTime = currentTime;
+                return;
+            }
+            else if (downTriggered && (currentTime - _lastDownReleaseTime <= DoubleTapThreshold))
+            {
+                player.SideDashLeft(cameraPosition);
+                _lastDashTime = currentTime;
+                return;
+            }
+        }
+
+        if ((flags & InputFlags.Up) != 0 && !player.IsDashing)
+        {
+            if (!_isUpKeyPressed)
+            {
+                _upPressTime = currentTime;
+                _isUpKeyPressed = true;
+            }
+
+            if (currentTime - _upPressTime >= HoldThreshold && player.IsGrounded)
+            {
+                if ((flags & InputFlags.Forward) != 0) player.Jump(cameraPosition, new Vector3(0, 0, 1.0f));
+                else if ((flags & InputFlags.Backward) != 0) player.Jump(cameraPosition, new Vector3(0, 0, -1.0f));
+                else player.Jump(cameraPosition, Vector3.Zero);
+            }
+            return;
+        }
+        else
+        {
+            _isUpKeyPressed = false;
+        }
+
+        if ((flags & InputFlags.Down) != 0 && !player.IsDashing)
+        {
+            if (!_isDownKeyPressed)
+            {
+                _crouchPressTime = currentTime;
+                _isDownKeyPressed = true;
+            }
+
+            if (currentTime - _crouchPressTime >= HoldThreshold)
+            {
+                player.SetCrouchState(true);
+            }
+            return;
+        }
+        else
+        {
+            _isDownKeyPressed = false;
+
+            if (player.CurrentState == PlayerState.Crouching)
+            {
+                player.SetCrouchState(false);
+            }
+        }
+
+        if (!player.IsDashing)
+        {
+            if ((flags & InputFlags.Forward) != 0)
+            {
+                player.MoveForward(cameraPosition, 0.05f);
+            }
+            else if ((flags & InputFlags.Backward) != 0)
+            {
+                player.MoveBackward(cameraPosition, 0.05f);
+            }
+            else
+            {
+                if (player.IsGrounded &&
+                    !player.IsAttacking &&
+                    player.CurrentState != PlayerState.Crouching &&
+                    player.CurrentState != PlayerState.Jumping &&
+                    player.CurrentState != PlayerState.JumpingForward &&
+                    player.CurrentState != PlayerState.JumpingBackward)
+                {
+                    player.CurrentState = PlayerState.Idle;
+                }
+            }
+        }
     }
 }

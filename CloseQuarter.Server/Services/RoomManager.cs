@@ -1,6 +1,5 @@
 using System.Collections.Concurrent;
 using System.Net.Sockets;
-
 using CloseQuarter.Shared.DTOs;
 
 namespace CloseQuarter.Server.Rooms;
@@ -8,25 +7,21 @@ namespace CloseQuarter.Server.Rooms;
 public class RoomManager
 {
     private readonly ConcurrentDictionary<string, Room> _rooms = new();
-    private readonly Random _random = new();
 
-    public Room CreatePrivateRoom(string hostUsername, TcpClient socket)
+    public Room CreateRoom(RoomType type, string username, TcpClient socket)
     {
-        string roomCode = GenerateUniqueRoomCode();
-        var room = new Room(roomCode, RoomType.Private);
-        room.AddPlayer(hostUsername, socket);
-
-        _rooms[roomCode] = room;
+        string code = GenerateRoomCode();
+        var room = new Room(code, type);
+        room.AddPlayer(username, socket);
+        _rooms[code] = room;
         return room;
     }
 
-    public Room? JoinRoomByCode(string roomCode, string username, TcpClient socket)
+    public Room? FindMatchmakingRoom(string username, TcpClient socket)
     {
-        string cleanCode = roomCode.Trim().ToUpper();
-
-        if (_rooms.TryGetValue(cleanCode, out var room))
+        foreach (var room in _rooms.Values)
         {
-            if (!room.IsFull && !room.IsInMatch)
+            if (room.Type == RoomType.Matchmaking && !room.IsFull && !room.IsInMatch)
             {
                 if (room.AddPlayer(username, socket))
                 {
@@ -35,64 +30,88 @@ public class RoomManager
             }
         }
 
-        return null;
+        return CreateRoom(RoomType.Matchmaking, username, socket);
     }
 
-    public Room MatchmakeOrJoin(string username, TcpClient socket)
+    public Room? GetRoom(string roomCode)
     {
-
-        var availableRoom = _rooms.Values.FirstOrDefault(r => r.Type == RoomType.Matchmaking && !r.IsFull && !r.IsInMatch);
-
-        if (availableRoom != null)
-        {
-            availableRoom.AddPlayer(username, socket);
-            return availableRoom;
-        }
-
-        string roomCode = GenerateUniqueRoomCode();
-        var newRoom = new Room(roomCode, RoomType.Matchmaking);
-        newRoom.AddPlayer(username, socket);
-
-        _rooms[roomCode] = newRoom;
-        return newRoom;
-    }
-
-    public void LeaveAllRooms(string username)
-    {
-        foreach (var kvp in _rooms)
-        {
-            var room = kvp.Value;
-            if (room.RemovePlayer(username))
-            {
-                if (room.IsEmpty)
-                {
-                    _rooms.TryRemove(kvp.Key, out _);
-                }
-            }
-        }
-    }
-
-    public Room? GetRoomByCode(string roomCode)
-    {
-        _rooms.TryGetValue(roomCode.Trim().ToUpper(), out var room);
+        _rooms.TryGetValue(roomCode, out var room);
         return room;
     }
 
-    private string GenerateUniqueRoomCode()
+    public Room? JoinRoom(string roomCode, string username, TcpClient socket)
+    {
+        if (_rooms.TryGetValue(roomCode, out var room))
+        {
+            if (room.AddPlayer(username, socket))
+            {
+                return room;
+            }
+        }
+        return null;
+    }
+
+    public Room? HandleSelectCharacter(SelectCharacterRequestDTO dto)
+    {
+        if (_rooms.TryGetValue(dto.RoomCode, out var room))
+        {
+            room.SetCharacter(dto.Username, dto.CharacterId);
+            return room;
+        }
+        return null;
+    }
+
+    public Room? HandleSetReady(SetReadyRequestDTO dto)
+    {
+        if (_rooms.TryGetValue(dto.RoomCode, out var room))
+        {
+            if (!dto.IsReady && room.IsInMatch)
+            {
+                room.IsInMatch = false;
+                if (room.Player1 != null) room.SetReady(room.Player1.Username, false);
+                if (room.Player2 != null) room.SetReady(room.Player2.Username, false);
+                return room;
+            }
+
+            room.SetReady(dto.Username, dto.IsReady);
+
+            if (room.AreBothPlayersReady())
+            {
+                room.IsInMatch = true;
+            }
+
+            return room;
+        }
+        return null;
+    }
+
+    public Room? RemovePlayerFromAll(string username)
+    {
+        foreach (var room in _rooms.Values)
+        {
+            if (room.Player1?.Username == username || room.Player2?.Username == username)
+            {
+                room.RemovePlayer(username);
+                if (room.IsEmpty)
+                {
+                    _rooms.TryRemove(room.RoomCode, out _);
+                    return null;
+                }
+                return room;
+            }
+        }
+        return null;
+    }
+
+    private string GenerateRoomCode()
     {
         const string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        var random = new Random();
         string code;
-
         do
         {
-            char[] stringChars = new char[6];
-            for (int i = 0; i < stringChars.Length; i++)
-            {
-                stringChars[i] = chars[_random.Next(chars.Length)];
-            }
-            code = new string(stringChars);
-        } 
-        while (_rooms.ContainsKey(code));
+            code = new string(Enumerable.Repeat(chars, 6).Select(s => s[random.Next(s.Length)]).ToArray());
+        } while (_rooms.ContainsKey(code));
 
         return code;
     }

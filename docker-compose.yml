@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: cq_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: closequarter_db
+      POSTGRES_USER: cq_admin
+      POSTGRES_PASSWORD: cq1234
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cq_admin -d closequarter_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  game-server:
+    build:
+      context: .
+      dockerfile: CloseQuarter.Server/Dockerfile
+    container_name: cq_server
+    restart: always
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=postgres-db;Database=closequarter_db;Username=cq_admin;Password=cq1234
+    ports:
+      - "5000:5000/tcp" 
+      - "5001:5001/udp" 
+
+volumes:
+  postgres_data:

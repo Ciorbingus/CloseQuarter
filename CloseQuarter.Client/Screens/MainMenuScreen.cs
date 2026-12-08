@@ -10,7 +10,7 @@ namespace CloseQuarter.Client.Screens;
 
 public class MainMenuScreen : Screen
 {
-    private string _bgmFilePath = "CloseQuarter.Client/Audio/tekken.wav"; 
+    private string _bgmFilePath = "CloseQuarter.Client/Audio/theme.mp3"; 
     private bool _bgmStarted = false;
 
     public override void OnLoad(GL gl, IWindow window)
@@ -59,7 +59,6 @@ public class MainMenuScreen : Screen
         ImGui.Spacing();
         ImGui.Separator();
 
-        
         ImGui.Spacing();
         ImGui.Spacing();
 
@@ -76,6 +75,17 @@ public class MainMenuScreen : Screen
         ImGui.Spacing();
         ImGui.SetCursorPosX(20);
 
+        ImGui.PushStyleColor(ImGuiCol.Button, new Vector4(0.1f, 0.7f, 0.4f, 0.8f));
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, new Vector4(0.2f, 0.8f, 0.5f, 1.0f));
+        if (ImGui.Button("Online Mode", buttonSize))
+        {
+            ScreenManager.ChangeScreen(new LoginScreen());
+        }
+        ImGui.PopStyleColor(2);
+
+        ImGui.Spacing();
+        ImGui.SetCursorPosX(20);
+
         ImGui.PushStyleColor(ImGuiCol.Button, new Vector4(0.2f, 0.5f, 0.8f, 0.7f));
         ImGui.PushStyleColor(ImGuiCol.ButtonHovered, new Vector4(0.3f, 0.6f, 0.9f, 1.0f));
         if (ImGui.Button("Debug Mode", buttonSize))
@@ -84,13 +94,13 @@ public class MainMenuScreen : Screen
         }
         ImGui.PopStyleColor(2);
 
-        ImGui.Spacing();
-        ImGui.SetCursorPosX(20);
+        // ImGui.Spacing();
+        // ImGui.SetCursorPosX(20);
 
-        if (ImGui.Button("Model Editor", buttonSize))
-        {
-            ScreenManager.ChangeScreen(new ModelEditorScreen());
-        }
+        // if (ImGui.Button("Model Editor", buttonSize))
+        // {
+        //     ScreenManager.ChangeScreen(new ModelEditorScreen());
+        // }
 
         ImGui.Spacing();
         ImGui.SetCursorPosX(20);

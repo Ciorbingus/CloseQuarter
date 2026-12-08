@@ -47,6 +47,11 @@ public class Model3D : IDisposable
             Head.LoadTextures(gl, bodyTexturePath);
     }
 
+    public virtual void SetHeadLookPitch(float pitchDegrees)
+    {
+        Head.Rotation = new Vector3(pitchDegrees, Head.Rotation.Y, Head.Rotation.Z);
+    }
+
     public virtual void AnimateIdle(float idleTime)
     {
         float pulse = MathF.Sin(idleTime * 6.0f);
@@ -374,7 +379,7 @@ public class Model3D : IDisposable
         RightArm.ShoulderRotation = new Vector3(Lerp(20.0f, -45.0f, progress), -25.0f, 0.0f);
     }
 
-    public void ResetPose()
+    public virtual void ResetPose()
     {
         LeftArm.ShoulderRotation = Vector3.Zero;
         LeftArm.LowerArmRotation = Vector3.Zero;
@@ -395,7 +400,7 @@ public class Model3D : IDisposable
         return start + (end - start) * Math.Clamp(amount, 0.0f, 1.0f);
     }
 
-    public void Render(MyShader shader, Matrix4x4 playerBaseMatrix, Matrix4x4 view, Matrix4x4 projection)
+    public virtual void Render(MyShader shader, Matrix4x4 playerBaseMatrix, Matrix4x4 view, Matrix4x4 projection)
     {
         Matrix4x4 chestMatrix = Torso.Render(shader, playerBaseMatrix, view, projection);
 
@@ -408,7 +413,7 @@ public class Model3D : IDisposable
         RightLeg.Render(shader, playerBaseMatrix, view, projection);
     }
 
-    public void Dispose()
+    public virtual void Dispose()
     {
         Torso.Dispose();
         Head.Dispose();
