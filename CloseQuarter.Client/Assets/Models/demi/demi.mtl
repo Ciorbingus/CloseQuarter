@@ -1,0 +1,112 @@
+# Blender 4.0.2 MTL File: 'demi.blend'
+# www.blender.org
+
+newmtl body.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t003.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t003.png
+
+newmtl eye01.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl01t004.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl01t004.png
+
+newmtl eye02.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl01t004.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl01t004.png
+
+newmtl hair01.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl01t006.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl01t006.png
+
+newmtl hair02.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl01t006.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl01t006.png
+
+newmtl kao.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t001.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t001.png
+
+newmtl leather.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t005.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t005.png
+
+newmtl pants.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t002.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t002.png
+
+newmtl rope.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t005.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t005.png
+
+newmtl shoe.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t002.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t002.png
+
+newmtl sune.002
+Ns 200.000000
+Ka 1.000000 1.000000 1.000000
+Ks 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 3
+map_Kd ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t002.png
+map_d ../../../../../../Downloads/demifiend/source/Demi/Tracksuit/pl02t002.png

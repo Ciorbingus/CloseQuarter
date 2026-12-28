@@ -4,6 +4,8 @@ using Silk.NET.OpenGL;
 using CloseQuarter.Client.Graphics;
 using CloseQuarter.Client.Managers;
 using CloseQuarter.Client.Models;
+using CloseQuarter.Client.Maps;
+using CloseQuarter.Client.MapComponents;
 
 namespace CloseQuarter.Client.Screens;
 

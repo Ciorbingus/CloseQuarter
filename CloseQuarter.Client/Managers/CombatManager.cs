@@ -1,4 +1,5 @@
 using CloseQuarter.Client.Models;
+using CloseQuarter.Client.MapComponents;
 
 namespace CloseQuarter.Client.Managers;
 

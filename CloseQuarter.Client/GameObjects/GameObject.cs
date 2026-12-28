@@ -3,7 +3,7 @@ using System.Numerics;
 
 using CloseQuarter.Client.Graphics;
 
-namespace CloseQuarter.Client.Models;
+namespace CloseQuarter.Client.GameObjects;
 
 public abstract class GameObject : IDisposable
 {

@@ -9,6 +9,7 @@ using CloseQuarter.Client.Managers;
 using CloseQuarter.Client.Graphics;
 using CloseQuarter.Client.Models;
 using CloseQuarter.Client.Maps;
+using CloseQuarter.Client.MapComponents;
 
 namespace CloseQuarter.Client.Screens;
 
@@ -26,7 +27,7 @@ public class TestScreen : CombatScreen
     private float _accumulator = 0.0f;
     private readonly InputManager _cameraInput = new();
 
-    protected override GameMap CreateMap() => new TestMap(Gl);
+    protected override GameMap CreateMap() => new VillageMap(Gl);
 
     public override void OnLoad(GL gl, IWindow window)
     {

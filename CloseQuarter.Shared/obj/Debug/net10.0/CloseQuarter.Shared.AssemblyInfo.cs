@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CloseQuarter.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+68a9d96345c7a6a29b12598356c1b4cac8633d03")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+94cad45982850f853ca7c7307dc849dec7bd7785")]
 [assembly: System.Reflection.AssemblyProductAttribute("CloseQuarter.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CloseQuarter.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

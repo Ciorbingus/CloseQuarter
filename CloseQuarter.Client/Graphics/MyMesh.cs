@@ -84,7 +84,6 @@ public class MyMesh : IDisposable
         ParseObjWithMtl(objFilePath);
     }
 
-    // Păstrăm metoda Draw() pentru compatibilitate dacă vrei să randezi rapid fără materiale
     public void Draw()
     {
         foreach (var sub in _subMeshes)

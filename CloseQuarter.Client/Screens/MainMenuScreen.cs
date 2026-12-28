@@ -94,14 +94,6 @@ public class MainMenuScreen : Screen
         }
         ImGui.PopStyleColor(2);
 
-        // ImGui.Spacing();
-        // ImGui.SetCursorPosX(20);
-
-        // if (ImGui.Button("Model Editor", buttonSize))
-        // {
-        //     ScreenManager.ChangeScreen(new ModelEditorScreen());
-        // }
-
         ImGui.Spacing();
         ImGui.SetCursorPosX(20);
 

@@ -7,6 +7,9 @@ using System.Numerics;
 using CloseQuarter.Client.Managers;
 using CloseQuarter.Client.Graphics;
 using CloseQuarter.Client.Models;
+using CloseQuarter.Client.MapComponents;
+using CloseQuarter.Client.GUI;
+using CloseQuarter.Client.Maps;
 
 namespace CloseQuarter.Client.Screens;
 

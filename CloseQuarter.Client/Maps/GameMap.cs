@@ -3,8 +3,9 @@ using System.Numerics;
 
 using CloseQuarter.Client.Graphics;
 using CloseQuarter.Client.Managers;
+using CloseQuarter.Client.MapComponents;
 
-namespace CloseQuarter.Client.Models;
+namespace CloseQuarter.Client.Maps;
 
 public abstract class GameMap : IDisposable
 {
@@ -12,9 +13,7 @@ public abstract class GameMap : IDisposable
 
     public Background? Background { get; protected set; }
     public Ground? Ground { get; protected set; }
-    public Ring? Ring { get; protected set; }
 
-    public MyTexture? RingTexture { get; protected set; }
     public MyTexture? GroundTexture { get; protected set; }
     public MyShader? MapShader { get; protected set; }
 
@@ -73,11 +72,6 @@ public abstract class GameMap : IDisposable
                 Ground.Render(MapShader, view, projection);
             }
 
-            if (Ring != null && RingTexture != null)
-            {
-                RingTexture.Bind(TextureUnit.Texture0);
-                Ring.Render(MapShader, view, projection);
-            }
 
             RenderProps(view, projection);
         }
@@ -135,9 +129,7 @@ public abstract class GameMap : IDisposable
     {
         Background?.Dispose();
         Ground?.Dispose();
-        Ring?.Dispose();
         MapShader?.Dispose();
-        RingTexture?.Dispose();
         GroundTexture?.Dispose();
         Props?.Dispose();
 

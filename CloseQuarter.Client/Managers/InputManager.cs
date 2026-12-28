@@ -3,6 +3,7 @@ using Silk.NET.Input;
 using ImGuiNET;
 
 using CloseQuarter.Client.Models;
+using CloseQuarter.Client.MapComponents;
 
 namespace CloseQuarter.Client.Managers;
 

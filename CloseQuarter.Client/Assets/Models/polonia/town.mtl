@@ -1,0 +1,552 @@
+# Blender 4.0.2 MTL File: 'None'
+# www.blender.org
+
+newmtl GL_Billboard02
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 1
+
+newmtl Material__117665__favelas_street.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_street.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_street.LINEAR.png
+
+newmtl Material__117849349__street_c_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+
+newmtl Material__117849369__favelas_street.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_street.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_street.LINEAR.png
+
+newmtl Material__117849371__stuff.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/stuff.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/stuff.LINEAR.png
+
+newmtl Material__117849372__cement_00
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/cement_00.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/cement_00.png
+
+newmtl Material__117849373__grass
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/grass.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/grass.png
+
+newmtl Material__117849374__stone.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/stone.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/stone.LINEAR.png
+
+newmtl Material__117849375__buildings_01.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_01.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_01.LINEAR.png
+
+newmtl Material__117849377__buildings_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+
+newmtl Material__117849378__street_c_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+
+newmtl Material__117849379__side_walk.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+
+newmtl Material__117849380__buildings_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+
+newmtl Material__117849382__street_c_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+
+newmtl Material__117849383__side_walk.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+
+newmtl Material__117849411__favelas_alpha
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_alpha.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_alpha.png
+
+newmtl Material__117849412__favelas_alpha_b
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_alpha_b.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_alpha_b.png
+
+newmtl Material__117849428__camion___.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/camion___.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/camion___.LINEAR.png
+
+newmtl Material__117849429__camion___.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/camion___.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/camion___.LINEAR.png
+
+newmtl Material__117849430__favelas_street.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_street.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_street.LINEAR.png
+
+newmtl Material__117849431__forest_street.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/forest_street.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/forest_street.LINEAR.png
+
+newmtl Material__117849432__stuff.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/stuff.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/stuff.LINEAR.png
+
+newmtl Material__117849433__cement_00
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/cement_00.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/cement_00.png
+
+newmtl Material__117849434__grass
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/grass.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/grass.png
+
+newmtl Material__117849435__stone.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/stone.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/stone.LINEAR.png
+
+newmtl Material__117849436__rock
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/rock.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/rock.png
+
+newmtl Material__117849437__buildings_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+
+newmtl Material__117849438__street_c_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+
+newmtl Material__117849439__favelas_street.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_street.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_street.LINEAR.png
+
+newmtl Material__117849440__forest_street.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/forest_street.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/forest_street.LINEAR.png
+
+newmtl Material__117849441__stuff.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/stuff.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/stuff.LINEAR.png
+
+newmtl Material__117849442__cement_00
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/cement_00.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/cement_00.png
+
+newmtl Material__117849443__grass
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/grass.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/grass.png
+
+newmtl Material__117849444__stone.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/stone.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/stone.LINEAR.png
+
+newmtl Material__117849445__buildings_01.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_01.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_01.LINEAR.png
+
+newmtl Material__117849447__buildings_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+
+newmtl Material__117849448__favelas_street.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_street.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_street.LINEAR.png
+
+newmtl Material__117849693__street_c_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+
+newmtl Material__117849694__side_walk.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+
+newmtl Material__117849695__buildings_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+
+newmtl Material__117849696__buildings_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+
+newmtl Material__117849697__side_walk.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+
+newmtl Material__117862__forest_street.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/forest_street.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/forest_street.LINEAR.png
+
+newmtl Material__117863__stuff.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/stuff.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/stuff.LINEAR.png
+
+newmtl Material__117864__cement_00
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/cement_00.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/cement_00.png
+
+newmtl Material__117865__grass
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/grass.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/grass.png
+
+newmtl Material__117866__stone.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/stone.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/stone.LINEAR.png
+
+newmtl Material__117867__buildings_01.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_01.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_01.LINEAR.png
+
+newmtl Material__117868__rock
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/rock.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/rock.png
+
+newmtl Material__117872__buildings_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/buildings_00.LINEAR.png
+
+newmtl Material__117873__street_c_00.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/street_c_00.LINEAR.png
+
+newmtl Material__117874__side_walk.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+
+newmtl Material__117875__side_walk.LINEAR
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/side_walk.LINEAR.png
+
+newmtl orig_orig_Material__117854ch2__favelas_alpha
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_alpha.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/favelas_alpha.png
+
+newmtl refl__reflection_set
+Ns 0.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+illum 1
+map_Kd ../../../../../../Downloads/fast-five-favelas/source/Untitled/reflection_set.png
+map_d ../../../../../../Downloads/fast-five-favelas/source/Untitled/reflection_set.png

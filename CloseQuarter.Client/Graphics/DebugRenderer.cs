@@ -2,6 +2,7 @@ using Silk.NET.OpenGL;
 using System.Numerics;
 
 using CloseQuarter.Client.Models;
+using CloseQuarter.Client.MapComponents;
 
 namespace CloseQuarter.Client.Graphics;
 

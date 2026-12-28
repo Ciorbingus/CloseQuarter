@@ -5,6 +5,7 @@ using ImGuiNET;
 using CloseQuarter.Client.Managers;
 using CloseQuarter.Client.Models;
 using CloseQuarter.Client.Maps;
+using CloseQuarter.Client.GUI;
 
 namespace CloseQuarter.Client.Screens;
 
@@ -14,7 +15,7 @@ public class VersusSelectionScreen : Screen
     private string _p2SelectedChar = "toma";
     private int _selectedMapIndex = 0;
 
-    private readonly string[] _availableMaps = new[] { "Test Arena" };
+    private readonly string[] _availableMaps = new[] { "Test Arena" , "Village" };
 
     public void OnLoad()
     {
@@ -93,6 +94,7 @@ public class VersusSelectionScreen : Screen
             GameMap selectedMap = _selectedMapIndex switch
             {
                 0 => new TestMap(Gl),
+                1 => new VillageMap(Gl),
                 _ => new TestMap(Gl)
             };
 

@@ -1,0 +1,122 @@
+# Blender 4.0.2 MTL File: 'town.blend'
+# www.blender.org
+
+newmtl Material.002
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.002_baseColor.jpeg
+
+newmtl Material.003
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.003_baseColor.jpeg
+
+newmtl Material.004
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.004_baseColor.jpeg
+
+newmtl Material.005
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.005_baseColor.jpeg
+
+newmtl Material.006
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.006_baseColor.jpeg
+
+newmtl Material.007
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.007_baseColor.jpeg
+
+newmtl Material.008
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.001_baseColor.jpeg
+
+newmtl Material.009
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.009_baseColor.png
+
+newmtl Material.010
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.010_baseColor.jpeg
+
+newmtl Material.011
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.011_baseColor.jpeg
+
+newmtl Material.012
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd /home/florian/Documents/blender/textures/Material.012_baseColor.png
+
+newmtl Material.014
+Ns 31.364813
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 0.789043 0.209097
+Ks 0.500000 0.500000 0.500000
+Ke 1.000000 0.658666 0.386916
+Ni 1.500000
+d 1.000000
+illum 2

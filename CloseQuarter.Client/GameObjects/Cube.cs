@@ -1,7 +1,7 @@
 using Silk.NET.OpenGL;
 using System.Numerics;
 
-namespace CloseQuarter.Client.Models;
+namespace CloseQuarter.Client.GameObjects;
 
 public class Cube : GameObject
 {

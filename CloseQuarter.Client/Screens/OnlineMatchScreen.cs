@@ -10,6 +10,7 @@ using CloseQuarter.Client.Models;
 using CloseQuarter.Client.Networking;
 using CloseQuarter.Shared.DTOs;
 using CloseQuarter.Client.Maps;
+using CloseQuarter.Client.MapComponents;
 using CloseQuarter.Shared.Networking;
 
 namespace CloseQuarter.Client.Screens;

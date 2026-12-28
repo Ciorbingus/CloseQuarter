@@ -4,6 +4,7 @@ using Silk.NET.OpenGL;
 using CloseQuarter.Client.Graphics;
 using CloseQuarter.Client.Managers;
 using CloseQuarter.Client.Models;
+using CloseQuarter.Client.MapComponents;
 
 namespace CloseQuarter.Client.Maps;
 
@@ -22,15 +23,14 @@ public class TestMap : GameMap
         Background.Initialize("Textures/sky.jpeg");
 
         GroundTexture = new MyTexture(Gl, "Textures/sand.png");
-        RingTexture = new MyTexture(Gl, "Textures/dirt.jpeg");
 
         MapShader = MyShader.FromFiles(Gl, "Shaders/lit.vert", "Shaders/lit.frag");
 
         Lights.SetDirectionalLight(
-            direction: new Vector3(0.45f, 1.0f, 0.35f),
-            color: new Vector3(1.0f, 0.98f, 0.95f),
-            intensity: 0.6f,
-            ambient: 0.6f
+            direction: Vector3.Normalize(new Vector3(0.45f, 0.78f, 0.35f)),
+            color: new Vector3(1.0f, 0.94f, 0.84f),
+            intensity: 1.25f,
+            ambient: 0.22f
         );
 
         Lights.AddPointLight(
@@ -46,8 +46,8 @@ public class TestMap : GameMap
         Props = new PropManager(Gl);
 
         Props.SpawnProp(
-            objPath: "Assets/Models/tree/tree.obj",
-            position: new Vector3(-9.5f, 0.0f, -6.0f),
+            objPath: "Assets/Models/desert/desert.obj",
+            position: new Vector3(0.0f, 0.0f, 0.0f),
             rotationDegrees: new Vector3(0f, 35f, 0f),
             scale: new Vector3(1.0f)
         );
